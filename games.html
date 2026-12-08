@@ -1,67 +1,483 @@
-<!DOCTYPE html><html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>GLITCHBOXOFFICIAL Games</title><style>
-body{
-    background:#111;
-    color:#9b59ff;
-    font-family:Arial,sans-serif;
-    text-align:center;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GLITCHBOXOFFICIAL Games</title>
+
+<style>
+body {
+    background: #111;
+    color: #9b59ff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
 }
 
-.game{
-    border:2px solid #9b59ff;
-    border-radius:10px;
-    padding:20px;
-    margin:20px auto;
-    max-width:400px;
+h1, h2 {
+    color: #9b59ff;
 }
 
-button{
-    background:black;
-    color:#9b59ff;
-    border:2px solid #9b59ff;
-    padding:10px 20px;
-    cursor:pointer;
+.game {
+    border: 2px solid #9b59ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 400px;
+    background: #151515;
 }
 
-a{
-    text-decoration:none;
+button, select {
+    background: black;
+    color: #9b59ff;
+    border: 2px solid #9b59ff;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
 }
-</style></head><body><h1>🎮 GLITCHBOXOFFICIAL Games</h1><div class="game">
-<h2>⚔️ Battle Arena X</h2>
-<p>Fight players and become champion.</p><a href="battlearenax.html">
-<button>Play</button>
-</a></div><div class="game">
-<h2>🔫 Cyber Strike</h2>
-<p>Fast-paced futuristic battles.</p><button>Coming Soon</button>
 
-</div><div class="game">
-<h2>🧟 Zombie Outbreak</h2>
-<p>Survive endless zombie waves.</p><button>Coming Soon</button>
+button:hover {
+    background: #28133d;
+}
 
-</div><div class="game">
-<h2>🏎️ Nitro Rush</h2>
-<p>Race at top speed.</p><button>Coming Soon</button>
+a {
+    text-decoration: none;
+}
 
-</div><a href="index.html">
-<button>🏠 Back Home</button>
-<footer style="margin-top:40px;color:#00ffff;font-size:14px;">
+.panel {
+    border: 2px solid #9b59ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 600px;
+    background: #151515;
+}
 
-<p>
-© 2026 GlitchBoxOfficial. All Rights Reserved.
-</p>
+.item {
+    border: 1px solid #9b59ff;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px auto;
+    max-width: 350px;
+}
 
-<p>
-GlitchBox, Battle Arena X, logos, artwork, code, and content are the property of GlitchBoxOfficial.
-</p>
+.stat {
+    margin: 12px;
+}
 
-<p>
-Unauthorized copying, distribution, or reproduction is prohibited.
-</p>
+progress {
+    width: 80%;
+    accent-color: #9b59ff;
+}
 
+input[type="range"] {
+    accent-color: #9b59ff;
+    width: 180px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    margin-top: 40px;
+    color: #00ffff;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 GLITCHBOXOFFICIAL Games</h1>
+
+<p>Enter the Glitch. Own the Game.</p>
+
+<!-- PLAYER PROGRESSION -->
+
+<div class="panel">
+    <h2>👤 RPG Player Profile</h2>
+
+    <div class="stat">
+        <strong>Level:</strong>
+        <span id="level">1</span>
+    </div>
+
+    <div class="stat">
+        <strong>XP:</strong>
+        <span id="xp">0</span> / 100
+    </div>
+
+    <progress id="xpBar" value="0" max="100"></progress>
+
+    <p>🏆 Your adventure starts here!</p>
+</div>
+
+<!-- ORIGINAL GAME SELECTION -->
+
+<div class="game">
+    <h2>⚔️ Battle Arena X</h2>
+    <p>Fight players and become champion.</p>
+    <p>🗡 RPG Combat • ⚔ Weapons • 🛡 Armor • 👹 Bosses</p>
+
+    <a href="battlearenax.html">
+        <button>Play</button>
+    </a>
+</div>
+
+<div class="game">
+    <h2>🔫 Cyber Strike</h2>
+    <p>Fast-paced futuristic battles.</p>
+    <button disabled>Coming Soon</button>
+</div>
+
+<div class="game">
+    <h2>🧟 Zombie Outbreak</h2>
+    <p>Survive endless zombie waves.</p>
+    <button disabled>Coming Soon</button>
+</div>
+
+<div class="game">
+    <h2>🏎️ Nitro Rush</h2>
+    <p>Race at top speed.</p>
+    <button disabled>Coming Soon</button>
+</div>
+
+<!-- INVENTORY -->
+
+<div class="panel">
+    <h2>🎒 Global Inventory</h2>
+
+    <p>Manage your items and equipment.</p>
+
+    <p>
+        <strong>Equipped Weapon:</strong>
+        <span id="equippedWeapon">None</span>
+    </p>
+
+    <p>
+        <strong>Equipped Armor:</strong>
+        <span id="equippedArmor">None</span>
+    </p>
+
+    <div id="inventory"></div>
+
+    <p id="inventoryMessage"></p>
+
+    <small>
+        Inventory prototype: currently saved on this device.
+        Account-wide syncing will require the Supabase backend.
+    </small>
+</div>
+
+<!-- SETTINGS -->
+
+<div class="panel">
+    <h2>⚙️ Game Settings</h2>
+
+    <div class="stat">
+        <label for="masterVolume">🔊 Master Volume</label>
+        <br>
+        <input type="range" id="masterVolume" min="0" max="100" value="100">
+        <span id="volumeValue">100%</span>
+    </div>
+
+    <div class="stat">
+        <label for="musicVolume">🎵 Music Volume</label>
+        <br>
+        <input type="range" id="musicVolume" min="0" max="100" value="80">
+        <span id="musicValue">80%</span>
+    </div>
+
+    <div class="stat">
+        <label for="soundVolume">🔔 Sound Effects</label>
+        <br>
+        <input type="range" id="soundVolume" min="0" max="100" value="100">
+        <span id="soundValue">100%</span>
+    </div>
+
+    <div class="stat">
+        <label for="graphics">🎨 Graphics Quality</label>
+        <br>
+        <select id="graphics">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+            <option>Ultra</option>
+        </select>
+    </div>
+
+    <p id="settingsMessage">Settings save automatically.</p>
+</div>
+
+<!-- HOME BUTTON -->
+
+<a href="index.html">
+    <button>🏠 Back Home</button>
+</a>
+
+<footer>
+    <p>© 2026 GlitchBoxOfficial. All Rights Reserved.</p>
+
+    <p>
+        GlitchBox, Battle Arena X, logos, artwork, code,
+        and content are the property of GlitchBoxOfficial.
+    </p>
+
+    <p>
+        Unauthorized copying, distribution, or reproduction is prohibited.
+    </p>
 </footer>
 
+<script>
+// ===================================
+// GLITCHBOX RPG PROTOTYPE
+// ===================================
+
+// Demo inventory stored locally.
+// Replace with authenticated Supabase data
+// before using this as the real global inventory.
+
+const starterItems = [
+    {
+        id: "training_sword",
+        name: "Training Sword",
+        icon: "⚔️",
+        type: "Weapon",
+        rarity: "Common",
+        compatible: ["Battle Arena X"]
+    },
+    {
+        id: "health_potion",
+        name: "Health Potion",
+        icon: "🧪",
+        type: "Consumable",
+        rarity: "Common",
+        compatible: ["Battle Arena X", "Zombie Outbreak"]
+    },
+    {
+        id: "iron_armor",
+        name: "Iron Armor",
+        icon: "🛡️",
+        type: "Armor",
+        rarity: "Uncommon",
+        compatible: ["Battle Arena X"]
+    }
+];
+
+let inventory = JSON.parse(
+    localStorage.getItem("gb_inventory")
+);
+
+if (!inventory) {
+    inventory = starterItems;
+    saveInventory();
+}
+
+let equipment = JSON.parse(
+    localStorage.getItem("gb_equipment")
+) || {
+    Weapon: null,
+    Armor: null
+};
+
+let progress = JSON.parse(
+    localStorage.getItem("gb_progress")
+) || {
+    level: 1,
+    xp: 0
+};
+
+function saveInventory() {
+    localStorage.setItem(
+        "gb_inventory",
+        JSON.stringify(inventory)
+    );
+}
+
+function saveEquipment() {
+    localStorage.setItem(
+        "gb_equipment",
+        JSON.stringify(equipment)
+    );
+}
+
+function saveProgress() {
+    localStorage.setItem(
+        "gb_progress",
+        JSON.stringify(progress)
+    );
+}
+
+// ===================================
+// INVENTORY DISPLAY
+// ===================================
+
+function renderInventory() {
+    const container = document.getElementById("inventory");
+
+    container.innerHTML = "";
+
+    inventory.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        const title = document.createElement("h3");
+        title.textContent = item.icon + " " + item.name;
+
+        const type = document.createElement("p");
+        type.textContent = item.type + " • " + item.rarity;
+
+        div.appendChild(title);
+        div.appendChild(type);
+
+        if (item.type === "Weapon" || item.type === "Armor") {
+            const button = document.createElement("button");
+
+            button.textContent =
+                equipment[item.type] === item.id
+                ? "Unequip"
+                : "Equip";
+
+            button.onclick = () => toggleEquip(item);
+
+            div.appendChild(button);
+        }
+
+        const compatible = document.createElement("small");
+        compatible.textContent =
+            "Compatible: " + item.compatible.join(", ");
+
+        div.appendChild(document.createElement("br"));
+        div.appendChild(compatible);
+
+        container.appendChild(div);
+    });
+
+    document.getElementById("equippedWeapon").textContent =
+        getItemName(equipment.Weapon);
+
+    document.getElementById("equippedArmor").textContent =
+        getItemName(equipment.Armor);
+}
+
+function getItemName(id) {
+    if (!id) return "None";
+
+    const item = inventory.find(i => i.id === id);
+
+    return item ? item.name : "None";
+}
+
+// ===================================
+// EQUIPMENT SYSTEM
+// ===================================
+
+function toggleEquip(item) {
+    if (equipment[item.type] === item.id) {
+        equipment[item.type] = null;
+        showMessage("Item unequipped.");
+    } else {
+        equipment[item.type] = item.id;
+        showMessage(item.name + " equipped!");
+    }
+
+    saveEquipment();
+    renderInventory();
+}
+
+function getCompatibleEquipment(gameName) {
+    return inventory.filter(item =>
+        item.compatible.includes(gameName) &&
+        equipment[item.type] === item.id
+    );
+}
+
+function showMessage(message) {
+    document.getElementById("inventoryMessage").textContent =
+        message;
+}
+
+// ===================================
+// PLAYER PROGRESSION
+// ===================================
+
+function renderProgress() {
+    document.getElementById("level").textContent =
+        progress.level;
+
+    document.getElementById("xp").textContent =
+        progress.xp;
+
+    document.getElementById("xpBar").value =
+        progress.xp;
+}
+
+// Prototype progression function.
+// Actual XP rewards must be granted by the server.
+function addDemoXP(amount) {
+    progress.xp += amount;
+
+    while (progress.xp >= 100) {
+        progress.xp -= 100;
+        progress.level++;
+    }
+
+    saveProgress();
+    renderProgress();
+}
+
+// ===================================
+// SETTINGS
+// ===================================
+
+const settingIds = [
+    "masterVolume",
+    "musicVolume",
+    "soundVolume",
+    "graphics"
+];
+
+settingIds.forEach(id => {
+    const control = document.getElementById(id);
+
+    const saved = localStorage.getItem("gb_" + id);
+
+    if (saved !== null) {
+        control.value = saved;
+    }
+
+    control.addEventListener("input", () => {
+        localStorage.setItem("gb_" + id, control.value);
+
+        updateSettingLabels();
+    });
+});
+
+function updateSettingLabels() {
+    document.getElementById("volumeValue").textContent =
+        document.getElementById("masterVolume").value + "%";
+
+    document.getElementById("musicValue").textContent =
+        document.getElementById("musicVolume").value + "%";
+
+    document.getElementById("soundValue").textContent =
+        document.getElementById("soundVolume").value + "%";
+}
+
+// ===================================
+// INITIALIZE
+// ===================================
+
+renderInventory();
+renderProgress();
+updateSettingLabels();
+
+</script>
+
 </body>
-</html>
-</a></body>
 </html>
