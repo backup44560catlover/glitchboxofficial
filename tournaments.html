@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlitchBoxOfficial - Tournaments & Challenges</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background:
+        radial-gradient(circle at top left, #442080, transparent 40%),
+        radial-gradient(circle at bottom right, #075b75, transparent 40%),
+        #101020;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    background: linear-gradient(90deg, #ffdd55, #ff55c8, #55ddff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #d6caff;
+}
+
+.section-title {
+    margin-top: 45px;
+    color: #fff;
+    font-size: 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.card {
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #29204b, #17172e);
+    border: 2px solid #9b59ff;
+    box-shadow: 0 0 18px #8e44ad55;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #d45bff99;
+}
+
+.tournament:nth-child(1) {
+    border-color: #ffca45;
+    background: linear-gradient(145deg, #594019, #25203b);
+}
+
+.tournament:nth-child(2) {
+    border-color: #ff55c8;
+    background: linear-gradient(145deg, #56204d, #25203b);
+}
+
+.tournament:nth-child(3) {
+    border-color: #42dfff;
+    background: linear-gradient(145deg, #17465b, #25203b);
+}
+
+.icon {
+    font-size: 45px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 20px;
+    background: #ffffff20;
+    color: #fff;
+    font-size: 12px;
+}
+
+.reward {
+    color: #ffdf62;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    margin: 6px;
+    color: #171020;
+    background: linear-gradient(90deg, #ffcf4a, #ff70d2);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.15);
+    transform: scale(1.04);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.challenge {
+    border-color: #35e4b2;
+    background: linear-gradient(145deg, #164e49, #20203a);
+}
+
+.progress {
+    height: 12px;
+    width: 100%;
+    background: #ffffff25;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #35e4b2, #55dfff);
+    transition: width .3s;
+}
+
+.stats {
+    max-width: 700px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: #ffffff12;
+    border: 1px solid #9b59ff;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    color: #ffdf62;
+    font-size: 23px;
+}
+
+#message {
+    min-height: 25px;
+    color: #7dffce;
+}
+
+.back {
+    margin-top: 35px;
+    background: linear-gradient(90deg, #9b59ff, #55dfff);
+}
+
+footer {
+    margin-top: 45px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏆 TOURNAMENTS & CHALLENGES</h1>
+<p class="subtitle">Compete. Complete. Collect rewards.</p>
+
+<div class="stats">
+    <div class="stat">
+        <strong id="coins">0</strong>
+        Glitch Coins
+    </div>
+    <div class="stat">
+        <strong id="streak">0</strong>
+        Day Streak 🔥
+    </div>
+    <div class="stat">
+        <strong id="completed">0</strong>
+        Challenges Completed
+    </div>
+</div>
+
+<h2 class="section-title">🏆 Featured Tournaments</h2>
+
+<div class="grid">
+
+    <div class="card tournament">
+        <div class="icon">⚔️</div>
+        <h2>Battle Arena Championship</h2>
+        <span class="tag">RPG Combat</span>
+        <span class="tag">Competitive</span>
+        <p>Fight your way to the top and become champion!</p>
+        <p class="reward">🏅 Prize: 500 GC</p>
+        <button onclick="joinTournament('Battle Arena Championship')">
+            Join Tournament
+        </button>
+    </div>
+
+    <div class="card tournament">
+        <div class="icon">🔫</div>
+        <h2>Cyber Strike Showdown</h2>
+        <span class="tag">Action</span>
+        <span class="tag">Team Battles</span>
+        <p>Prove your skills in a futuristic showdown.</p>
+        <p class="reward">🏅 Prize: 350 GC</p>
+        <button onclick="joinTournament('Cyber Strike Showdown')">
+            Join Tournament
+        </button>
+    </div>
+
+    <div class="card tournament">
+        <div class="icon">🏎️</div>
+        <h2>Nitro Rush Grand Prix</h2>
+        <span class="tag">Racing</span>
+        <span class="tag">Time Trial</span>
+        <p>Race for the fastest time and claim victory.</p>
+        <p class="reward">🏅 Prize: 250 GC</p>
+        <button onclick="joinTournament('Nitro Rush Grand Prix')">
+            Join Tournament
+        </button>
+    </div>
+
+</div>
+
+<h2 class="section-title">⚡ Daily Challenges</h2>
+<p class="subtitle">Complete missions to earn Glitch Coins!</p>
+
+<div class="grid">
+
+    <div class="card challenge">
+        <div class="icon">🎯</div>
+        <h2>First Steps</h2>
+        <p>Visit a game and start your adventure.</p>
+        <p class="reward">+25 GC</p>
+        <div class="progress">
+            <div class="progress-fill" id="progress1"></div>
+        </div>
+        <button id="challenge1" onclick="completeChallenge(1)">
+            Complete Challenge
+        </button>
+    </div>
+
+    <div class="card challenge">
+        <div class="icon">⚔️</div>
+        <h2>Battle Ready</h2>
+        <p>Prepare your equipment for battle.</p>
+        <p class="reward">+40 GC</p>
+        <div class="progress">
+            <div class="progress-fill" id="progress2"></div>
+        </div>
+        <button id="challenge2" onclick="completeChallenge(2)">
+            Complete Challenge
+        </button>
+    </div>
+
+    <div class="card challenge">
+        <div class="icon">🏆</div>
+        <h2>Daily Champion</h2>
+        <p>Complete your daily challenge collection.</p>
+        <p class="reward">+75 GC</p>
+        <div class="progress">
+            <div class="progress-fill" id="progress3"></div>
+        </div>
+        <button id="challenge3" onclick="completeChallenge(3)">
+            Complete Challenge
+        </button>
+    </div>
+
+</div>
+
+<p id="message"></p>
+
+<a href="index.html">
+    <button class="back">🏠 Back to GlitchBoxOfficial</button>
+</a>
+
+<footer>
+    <p>© 2026 GlitchBoxOfficial. All Rights Reserved.</p>
+    <p>GlitchBoxOfficial games, branding, artwork, and content are protected.</p>
+</footer>
+
+<script>
+// DEMO ONLY: This prototype stores progress
+// on this device. Real rewards and tournament
+// entries need secure Supabase verification.
+
+const today = new Date().toISOString().slice(0, 10);
+
+let data = JSON.parse(localStorage.getItem("gb_challenges")) || {
+    coins: 0,
+    streak: 0,
+    completed: 0,
+    date: "",
+    joined: [],
+    challenges: []
+};
+
+// Reset daily challenges when the date changes.
+if (data.date !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayKey = yesterday.toISOString().slice(0, 10);
+
+    data.streak = data.date === yesterdayKey
+        ? data.streak + 1
+        : 1;
+
+    data.date = today;
+    data.challenges = [];
+    saveData();
+}
+
+function saveData() {
+    localStorage.setItem("gb_challenges", JSON.stringify(data));
+}
+
+function render() {
+    document.getElementById("coins").textContent = data.coins;
+    document.getElementById("streak").textContent = data.streak;
+    document.getElementById("completed").textContent = data.completed;
+
+    for (let i = 1; i <= 3; i++) {
+        const done = data.challenges.includes(i);
+        document.getElementById("progress" + i).style.width =
+            done ? "100%" : "0%";
+
+        const button = document.getElementById("challenge" + i);
+        button.textContent = done ? "Completed ✓" : "Complete Challenge";
+        button.disabled = done;
+    }
+}
+
+function completeChallenge(id) {
+    if (data.challenges.includes(id)) return;
+
+    const rewards = { 1: 25, 2: 40, 3: 75 };
+
+    data.challenges.push(id);
+    data.coins += rewards[id];
+    data.completed++;
+
+    saveData();
+    render();
+
+    document.getElementById("message").textContent =
+        "🎉 Challenge completed! +" + rewards[id] + " GC earned!";
+}
+
+function joinTournament(name) {
+    if (data.joined.includes(name)) {
+        document.getElementById("message").textContent =
+            "You're already registered for this tournament!";
+        return;
+    }
+
+    data.joined.push(name);
+    saveData();
+
+    document.getElementById("message").textContent =
+        "🏆 Demo registration saved for " + name + "!";
+}
+
+render();
+</script>
+
+</body>
+</html>
